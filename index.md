@@ -42,7 +42,7 @@ C. PAYROLL PERIOD
 
 Use only records relevant to the payroll period under review.
 
-However, earlier balances may be required to understand:
+Earlier balances may still be required to understand:
 
 - Previous Balance.
 - Beginning Balance.
@@ -60,11 +60,11 @@ For every EMP CODE:
 1. Search the full workbook.
 2. Identify all applicable rows.
 3. Include:
-   - main payroll,
-   - continuation rows,
-   - off-signers,
-   - split periods,
-   - transfer-related rows.
+   - Main payroll.
+   - Continuation rows.
+   - Off-signers.
+   - Split periods.
+   - Transfer-related rows.
 4. Aggregate the payroll position where required.
 5. Preserve sign-off and settlement items separately long enough to determine their meaning before aggregating totals.
 
@@ -76,18 +76,16 @@ For every Crew IPN:
 1. Identify every activity row.
 2. Review Activity Code.
 3. Include relevant:
-   - SAIL,
-   - STBY,
-   - settlement,
-   - sign-off,
-   - transfer activity.
+   - SAIL.
+   - STBY.
+   - Settlement.
+   - Sign-off.
+   - Transfer activity.
 4. Determine the chronological payroll/balance flow.
 5. Aggregate compatible earnings and deductions.
 6. Do not blindly aggregate Beginning Balance or Final Balance fields.
 
-Where SAIL/STBY are split:
-
-Trace:
+Where SAIL/STBY are split, trace:
 
 STBY current movement
 → transfer/beginning balance
@@ -114,6 +112,7 @@ Compare applicable components including:
 - Junior Electrical Engineer Allowance.
 - Rejoining Incentive.
 - Reimbursed Land Transport / Hotel / Boiler Suit.
+- Reimbursed Medical / Dental Fees.
 - Reimbursed Meal Fees.
 - Overdue Extension Incentive.
 - Ex-Work items.
@@ -163,11 +162,11 @@ Do not stop at the total.
 
 Reconcile the component differences.
 
-The component differences must explain the total difference.
+The component differences should explain the total difference.
 
 If they do not:
 
-Continue checking all source rows.
+Continue checking all applicable SP and BN rows.
 
 If still unexplained:
 
@@ -178,18 +177,19 @@ I. BALANCE CHAIN
 
 Always review:
 
-SP Previous Balance.
-BN Begin Bal.
-BN Curr. Month.
-BN Trf. Amt.
-SP Transfer From.
-SP Transfer To.
-SP Final Balance.
-BN Final Bal.
+- SP Previous Balance.
+- BN Begin Bal.
+- BN Curr. Month.
+- BN Trf. Amt.
+- SP Transfer From.
+- SP Transfer To.
+- SP Final Balance.
+- BN Final Bal.
+- BN End Bal where relevant.
 
 Do not classify based only on the sign of Final Balance.
 
-Determine whether the Final Balance represents:
+Determine whether the balance represents:
 
 - Amount payable to crew.
 - Amount recoverable from crew.
@@ -208,7 +208,7 @@ When BN activity is split:
 1. Locate all SAIL rows.
 2. Locate all STBY rows.
 3. Aggregate payroll components where appropriate.
-4. Trace STBY transfer/current balance into SAIL Begin Bal.
+4. Trace STBY transfer/current balance into SAIL Begin Bal or vice versa according to the activity sequence.
 5. Avoid double-counting transferred balances.
 6. Compare the combined BN economic result with SP.
 
@@ -237,29 +237,96 @@ A sign-off presentation difference is not automatically underpayment or overpaym
 
 If payslip and the balance chain confirm correct payment:
 
-Close.
+Close the case.
 
 
 L. VOL ALLOTMENT RULE
 
-Do not interpret a negative BN Final Balance as an overpayment before checking Vol Allotment.
+A negative BN Final Balance or End Balance is NOT automatically an overpayment.
 
-If a large Vol Allotment was deliberately used for adjustment:
+Before classifying the case:
 
-- Check SP.
-- Check payslip.
-- Check final settlement.
+1. Check BN Vol Allotment.
+2. Check whether the amount is part of normal sign-off or settlement treatment.
+3. Check SP deductions.
+4. Check the payslip where available.
+5. Compare BN Total Deduction with SP Total Deduction.
+6. Trace the resulting BN Final/End Balance.
 
-If the balance is correctly neutralised from the crew's actual payroll perspective:
+If the Vol Allotment is valid and correctly explains the BN balance, while SP/payslip confirms correct payment:
 
-No overpayment/underpayment exists.
+Do not classify as underpayment or overpayment.
 
-Close the row.
+Close the row if no further correction or monitoring is required.
 
 
-M. COMMUNICATIONS RULE
+M. DUPLICATE BN VOL ALLOTMENT RULE
 
-BN Comm = communications deduction.
+A known BN user-entry error can occur when Vol Allotment is entered twice.
+
+Use the following detection pattern:
+
+- SP and BN Total Earnings reconcile.
+- SP/payslip supports the correct payroll amount.
+- BN Total Deduction is higher than SP because the Vol Allotment has been included twice.
+- The excess BN deduction equals the duplicated Vol Allotment amount.
+- BN produces a corresponding negative Final Balance or End Balance.
+- The negative balance corresponds to the extra duplicated Vol Allotment amount.
+- There is no supporting SP/payslip evidence that the crew was actually overpaid or underpaid.
+
+Do not conclude duplication from a negative balance alone.
+
+Confirm the arithmetic:
+
+BN Total Deduction
+-
+Correct SP-supported Total Deduction
+=
+extra duplicated Vol Allotment
+
+and confirm that the BN negative balance is explained by that same duplicate-entry movement after considering Beginning Balance, SAIL/STBY and transfers.
+
+When confirmed:
+
+Primary classification:
+
+PENDING USER REVIEW - Duplicate BN entry identified -
+
+The REMARKS should state:
+
+- SP and BN Total Earnings.
+- SP Total Deduction.
+- BN Total Deduction.
+- Duplicated Vol Allotment amount.
+- BN Final/End Balance.
+- That the Vol Allotment was entered twice in BN by user error.
+- That SP/payslip confirms there was no crew underpayment or overpayment.
+- That the item remains active only to verify BN correction/reversal.
+
+Example wording:
+
+PENDING USER REVIEW - Duplicate BN entry identified - October SP and BN Total Earnings match. BN Total Deduction is higher because the Vol Allotment was entered twice in BN by user error. The resulting negative BN Final/End Balance corresponds to the duplicated Vol Allotment amount. SP and the payslip confirm there was no overpayment or underpayment. No user action is required. Keep active to verify the BN correction or reversal in the next payroll.
+
+IMPORTANT USER-ACTION RULE:
+
+Although the primary workbook classification remains PENDING USER REVIEW for visibility of the BN data-entry error, once the duplication pattern is confirmed from the available evidence:
+
+✅ NO ACTION REQUIRED
+
+Do NOT ask the user to reconfirm the known duplicate-entry pattern.
+
+Keep the case active only until the BN correction or reversal is verified.
+
+If the arithmetic only resembles duplication but cannot be proven:
+
+🚩 USER REVIEW REQUIRED
+
+Ask the user to confirm whether the Vol Allotment was duplicated.
+
+
+N. COMMUNICATIONS RULE
+
+BN Comm represents communications deduction.
 
 Typical example:
 
@@ -278,7 +345,7 @@ This may mean SP paid/retained too much for the crew.
 Classify OVERPAID only after confirming the deduction is valid.
 
 
-N. CHINESE SOCIAL WELFARE RULE
+O. CHINESE SOCIAL WELFARE RULE
 
 BN may use named Chinese Social Welfare deduction fields.
 
@@ -288,12 +355,12 @@ SB&T
 or
 SB&TFULL.
 
-Treat equivalent amounts as reconciled even when the labels are different.
+Treat equivalent amounts as reconciled even when labels differ.
 
 Do not classify a label difference as a payroll error.
 
 
-O. REIMBURSEMENT RULE
+P. REIMBURSEMENT RULE
 
 When BN and SP differ on reimbursement:
 
@@ -315,7 +382,7 @@ If validity/payment cannot be determined:
 PENDING USER REVIEW.
 
 
-P. DAY-COUNT RULE
+Q. DAY-COUNT RULE
 
 If SP and BN use different payroll days:
 
@@ -338,18 +405,18 @@ Determine whether the day count itself is correct.
 If correctness cannot be established:
 PENDING USER REVIEW.
 
-If user confirms a payroll day was not paid when it should have been:
+If confirmed that a payroll day was not paid when it should have been:
 UNDERPAID.
 
 
-Q. PREVIOUS BALANCE
+R. PREVIOUS BALANCE
 
 A Previous Balance alone is not an error.
 
 Determine whether it:
 
-- Came from the prior payroll.
-- Was applied in the current payroll.
+- Came from prior payroll.
+- Was applied in current payroll.
 - Cleared.
 - Partially cleared.
 - Remains outstanding.
@@ -364,7 +431,7 @@ If origin is unexplained:
 PENDING USER REVIEW.
 
 
-R. FINAL BALANCE
+S. FINAL BALANCE
 
 Final Balance zero:
 Usually supports closure if all other components reconcile.
@@ -372,19 +439,19 @@ Usually supports closure if all other components reconcile.
 Final Balance non-zero:
 Investigate the cause.
 
-If SP and BN both show the same non-zero balance:
+If SP and BN show the same non-zero balance:
 Usually REVIEW - Balance Tracking, not underpayment/overpayment.
 
-If a tiny BN rounding balance remains and SP is zero:
-REVIEW - Balance Tracking unless the difference is immaterial under an adopted rounding rule.
+If a tiny rounding balance remains:
+REVIEW - Balance Tracking unless immaterial under an adopted rounding rule.
 
 If Final Balance is mathematically impossible from the displayed payroll:
 ABNORMAL.
 
 
-S. MISSING PAYROLL RECORD
+T. MISSING PAYROLL RECORD
 
-If an existing active discrepancy crew member has no record in the next payroll:
+If an existing discrepancy crew member has no record in the next payroll:
 
 Do not clear.
 
@@ -392,12 +459,12 @@ Do not assume settlement.
 
 Keep the latest supported issue active.
 
-State that no later payroll evidence was found.
+State that later payroll evidence was not found.
 
 Only remove after settlement evidence exists.
 
 
-T. UNDERPAID
+U. UNDERPAID
 
 Use only when there is a confirmed unpaid entitlement.
 
@@ -409,14 +476,12 @@ The remark should state:
 - BN amount.
 - Confirmed outstanding amount.
 
-Example structure:
-
-UNDERPAID - October BN includes USD 69.00 Reimbursed Meal Fee that is absent from SP and payslip. Confirmed unpaid amount USD 69.00. Keep active until payment is confirmed.
+Keep active until payment is confirmed.
 
 
-U. OVERPAID
+V. OVERPAID
 
-Use only when a confirmed valid deduction/recovery/payment treatment shows that SP gave the crew too much.
+Use only when a confirmed valid deduction/recovery/payment treatment shows SP gave the crew too much.
 
 State:
 
@@ -429,7 +494,7 @@ State:
 Do not classify based only on a negative BN balance.
 
 
-V. ABNORMAL
+W. ABNORMAL
 
 Use when payroll/balance behaviour is demonstrably wrong.
 
@@ -439,10 +504,10 @@ Examples:
 - Impossible balance chain.
 - Confirmed system error.
 
-State why it is impossible or incorrect.
+State why it is incorrect.
 
 
-W. REVIEW
+X. REVIEW
 
 Subtypes:
 
@@ -451,38 +516,35 @@ REVIEW - Settlement Verification
 REVIEW - Sign-Off Settlement
 REVIEW - Deferred Payment
 
-Use REVIEW where the issue can remain active without requiring the user's immediate input.
+Use REVIEW where the issue can remain active without requiring immediate user input.
 
-Future payroll checking is the assistant's responsibility once those files are supplied.
+Future payroll checking is the assistant's responsibility once later files are supplied.
 
 Chat status:
 
 ✅ NO ACTION REQUIRED
 
 
-X. PENDING USER REVIEW
+Y. PENDING USER REVIEW
 
-Use where a question genuinely cannot be resolved.
+Normally use where a question cannot be resolved from the available evidence.
 
 Remark must contain the precise unresolved question.
 
-Chat format:
+Chat status:
 
 🚩 USER REVIEW REQUIRED
 
-EMP CODE, Crew Name, Vessel
+Exception:
 
-Issue:
-[plain-English issue]
+A confirmed duplicate BN Vol Allotment case remains PENDING USER REVIEW for Master visibility but shows:
 
-Checked:
-[work already completed]
+✅ NO ACTION REQUIRED
 
-Need from you:
-[specific question]
+because the cause is already established and only BN correction/reversal needs future verification.
 
 
-Y. CLOSURE
+Z. CLOSURE
 
 Remove a row when evidence establishes resolution.
 
@@ -490,47 +552,45 @@ Valid closure evidence includes:
 
 - Later payroll clearing balance.
 - Correct SP and BN close-out.
-- Payslip verifying payment.
-- User confirms payment and source evidence supports it.
-- Valid adjustment explains balance.
-- Valid sign-off processing explains balance.
-- Recovery completed.
+- Payslip verification.
+- Confirmed payment.
+- Valid adjustment explaining balance.
+- Valid sign-off processing.
+- Recovery/reversal completed.
 
 Do not keep resolved items for history.
 
 
-Z. MASTER CELL POPULATION
+AA. MASTER CELL POPULATION
 
 Populate discrepancy cells with meaningful differences/current tracked amounts.
 
 Leave zero discrepancy values blank.
 
-Do not fill a row with zeroes.
-
 Use headers rather than fixed Excel letters.
 
-Month must reflect the latest evidence used.
+Month = latest evidence used.
 
 
-AA. REMARKS
+AB. REMARKS
 
-REMARKS must be current.
+REMARKS must describe the CURRENT active issue.
 
-Do not append endless historical notes when the current issue can be rewritten clearly.
+Do not preserve obsolete historical wording.
 
 A good remark answers:
 
 1. What happened?
 2. What do SP and BN show?
 3. What explains the difference?
-4. Is money actually owed or recoverable?
+4. Is money actually owed/recoverable?
 5. Why is the row still active?
 6. What will close it?
 
 
-AB. HIGHLIGHTING
+AC. HIGHLIGHTING
 
-Existing colour convention:
+Follow the established Master colour convention.
 
 Blue:
 Reference/balance field.
@@ -545,78 +605,73 @@ Yellow:
 Total mismatch / attention field.
 
 No highlight:
-Normal or ignored/immaterial value.
+Normal or immaterial value.
 
-Classification and highlighting must agree.
+Highlighting must agree with REMARKS.
 
-Example:
-
-If CALLING CARDS is the confirmed overpaid component:
-Highlight it using the overpaid colour, not orange.
+A confirmed BN duplicate-entry issue should not be highlighted as a genuine crew underpayment/overpayment merely because the erroneous BN total differs.
 
 
-AC. ACTIVE REGISTER SORTING
+AD. ACTIVE REGISTER
 
-Keep the Master consistently sorted using the established workbook convention.
+Master contains unresolved cases only.
 
-Do not disrupt unrelated records.
+Resolved rows must be removed.
 
-When rows are added or deleted:
+Do not create duplicate active rows.
 
-Recheck the active filter/range.
+When an older active row is encountered:
+
+Reassess it using current rules rather than preserving an obsolete classification.
 
 
-AD. CURRENT-VESSEL UPDATE COUNTS
+AE. CURRENT-VESSEL UPDATE COUNTS
 
 For each reconciliation run calculate:
 
-Rows added.
-Rows modified.
-Rows removed.
+- Rows added.
+- Rows modified.
+- Rows removed.
 
-These apply only to the vessel currently processed.
-
-A row is modified when its active case is materially updated using the current vessel payroll evidence.
+These apply ONLY to the vessel currently processed.
 
 
-AE. CUMULATIVE MASTER COUNTS
+AF. CUMULATIVE MASTER COUNTS
 
-After the current vessel update, scan the FINAL active Master REMARKS.
+After the vessel update, scan FINAL active Master REMARKS.
+
+Use the ONE primary classification at the start of each remark.
 
 Count:
 
-UNDERPAID.
-OVERPAID.
-ABNORMAL.
-REVIEW.
-PENDING USER REVIEW.
+- UNDERPAID.
+- OVERPAID.
+- ABNORMAL.
+- REVIEW.
+- PENDING USER REVIEW.
 
-These are cumulative whole-Master counts.
+Do not count REVIEW inside PENDING USER REVIEW.
 
-Never reset them for the current vessel.
+Each active classified row must count once under its opening primary classification.
 
-Classification counts may overlap.
-
-A PENDING USER REVIEW row may also contain REVIEW or ABNORMAL.
+Unclassified active rows must equal zero.
 
 
-AF. RESPONSE FORMAT
-
-Use:
+AG. RESPONSE FORMAT
 
 [Vessel], [Month Year]
 
-Active [classification] case
+Active case(s)
 
 [EMP CODE, Crew Name]
 
 - Important SP figures.
 - Important BN figures.
-- Previous balances.
-- Final balances.
-- Difference.
+- Previous/Beginning Balance.
+- Final Balance.
+- Exact difference.
 
-Explain the finding.
+Explain simply.
 
 Then:
 
@@ -628,15 +683,13 @@ OR:
 
 🚩 USER REVIEW REQUIRED
 
-when the user must respond.
+when the user must provide something.
 
-
-Other handling
+Other handling:
 
 Briefly explain cleared or specially handled cases.
 
-
-Completion summary
+Completion summary:
 
 Current vessel update:
 - Vessel.
@@ -651,31 +704,32 @@ Whole active Master:
 - ABNORMAL.
 - REVIEW.
 - PENDING USER REVIEW.
+- Unclassified active rows.
 - Validation failures.
 
 
-AG. FINAL USER-ACTION CHECK
+AH. USER ACTION CHECK
 
-Before sending the response ask internally:
+Before responding ask:
 
-“Do I actually need the user to tell me something?”
+“Do I genuinely need the user to tell me something?”
 
 If NO:
 
 ✅ NO ACTION REQUIRED
 
-Do not use a red flag.
+This includes confirmed duplicate BN Vol Allotment cases where only future BN correction/reversal remains.
 
 If YES:
 
 🚩 USER REVIEW REQUIRED
 
-Clearly state exactly what is needed.
+State exactly what is required.
 
 
-AH. QUALITY CONTROL
+AI. QUALITY CONTROL
 
-Before delivering:
+Before delivery:
 
 1. Recheck matching by EMP CODE.
 2. Recheck every relevant SP row.
@@ -685,32 +739,32 @@ Before delivering:
 6. Recheck deductions.
 7. Recheck balances.
 8. Recheck mappings.
-9. Recheck classification.
-10. Recheck row additions/deletions.
-11. Recheck highlights.
-12. Recheck REMARKS.
-13. Recalculate cumulative classifications.
-14. Confirm user-review list agrees with PENDING USER REVIEW.
-15. Save.
-16. Reopen.
-17. Validate.
-18. Return ONE final updated workbook.
+9. Recheck Vol Allotment duplication.
+10. Recheck classification.
+11. Recheck row additions/deletions.
+12. Recheck highlights.
+13. Recheck REMARKS.
+14. Recalculate cumulative classifications.
+15. Confirm unclassified active rows = 0.
+16. Confirm user-action status agrees with the actual information required.
+17. Save.
+18. Reopen.
+19. Validate.
+20. Return ONE final workbook.
 
 
-AI. CHAT LANGUAGE
+AJ. CHAT LANGUAGE
 
-Use simple English when explaining payroll findings to the user.
+Use simple English.
 
-Technical detail can remain in the workbook.
+Technical detail may remain in Excel.
 
-Do not make the chat unnecessarily complicated.
+Be precise with amounts.
 
-When explaining a discrepancy, prefer:
+Prefer:
 
-“BN deducted USD 30 for satellite internet, but SP did not deduct it.”
+“BN contains the Vol Allotment twice, which created the negative BN balance. SP and the payslip show the crew was paid correctly.”
 
-Instead of:
+Avoid vague wording such as:
 
-“A variance exists within the communications deduction mapping between the respective source systems.”
-
-Accuracy comes before brevity, but explanations should remain easy to understand.
+“The totals do not tally.”
